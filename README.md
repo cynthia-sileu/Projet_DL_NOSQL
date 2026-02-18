@@ -1,8 +1,8 @@
-# 🚀 Projet Data Lake avec Apache Airflow
+#  Projet Data Lake avec Apache Airflow
 
 Projet de Data Lake moderne utilisant Apache Airflow pour orchestrer l'ingestion de données depuis plusieurs sources (PostgreSQL, API REST, CSV, Parquet) vers un stockage MinIO (S3-compatible).
 
-## 📋 Architecture
+##  Architecture
 
 Ce projet implémente une architecture de Data Lake avec les couches suivantes :
 - **Bronze** : Ingestion brute des données depuis différentes sources
@@ -18,7 +18,7 @@ Ce projet implémente une architecture de Data Lake avec les couches suivantes :
 - **Redis 7** : Cache et broker de messages
 - **Docker & Docker Compose** : Conteneurisation
 
-## 🏗️ Structure du Projet
+##  Structure du Projet
 
 ```
 projet_DL-NOSQL/
@@ -36,7 +36,7 @@ projet_DL-NOSQL/
 └── init.sql                       # Initialisation PostgreSQL
 ```
 
-## 🚀 Démarrage Rapide
+##  Démarrage Rapide
 
 ### Prérequis
 
@@ -78,7 +78,7 @@ docker exec -i postgres psql -U airflow -d airflow < init.sql
 | **MongoDB** | localhost:27017 | - |
 | **Redis** | localhost:6379 | - |
 
-## 📊 DAGs Disponibles
+##  DAGs Disponibles
 
 ### `bronze_ingestion`
 Ingestion quotidienne des données brutes depuis :
@@ -89,7 +89,7 @@ Ingestion quotidienne des données brutes depuis :
 
 **Planification** : Quotidien (`@daily`)
 
-## 🔧 Configuration
+##  Configuration
 
 ### Variables d'Environnement
 
@@ -117,7 +117,7 @@ Les packages installés dans l'image Airflow :
 - apache-airflow-providers-postgres
 - faker
 
-## 📦 Volumes Docker
+##  Volumes Docker
 
 Les données persistantes sont stockées dans :
 - `postgres-data` : Données PostgreSQL
@@ -126,7 +126,7 @@ Les données persistantes sont stockées dans :
 - `./dags` : DAGs Airflow
 - `./logs` : Logs Airflow
 
-## 🛠️ Développement
+##  Développement
 
 ### Ajouter un nouveau DAG
 
@@ -140,19 +140,19 @@ Les données persistantes sont stockées dans :
 - **Parquet** : Régénérer avec `generate_paquet.py`
 - **PostgreSQL** : Modifier `init.sql`
 
-## 🧪 Tests et Validation
+##  Tests et Validation
 
 Le projet utilise Great Expectations pour la validation des données :
 - `clients_suite.json` : Validation des données clients
 - `ventes_suite.json` : Validation des données ventes
 
-## 📝 Logs
+##  Logs
 
 Les logs Airflow sont disponibles dans :
 - `./logs/` : Logs locaux
 - Interface Airflow : Logs par tâche et exécution
 
-## 🐛 Dépannage
+##  Dépannage
 
 ### Les services ne démarrent pas
 ```bash
@@ -168,11 +168,11 @@ docker-compose restart airflow-scheduler
 ### Erreur de connexion MinIO
 Vérifier que le bucket existe dans la console MinIO (http://localhost:9001)
 
-## 📄 Licence
+## Licence
 
 Ce projet est à usage éducatif.
 
-## 👥 Auteur
+##  Auteur
 
 Projet Data Lake - Formation Data Engineering
 
